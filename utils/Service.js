@@ -75,10 +75,14 @@ function updatingPriceOnePercent(operation,identifier){
         stockMarket.stocks.forEach(stock => {
             stock.previousPrices.push(stock.currentPrice)
             if(stock.category === category && stock !== stockMarket.stocks[index]){
-                if(operation === 'buy')
-                    stock.currentPrice += onePercent
-                else
-                    stock.currentPrice -= onePercent
+                if(operation === 'buy'){
+                    stock.previousPrices.push(stock.currentPrice)
+                    stock.currentPrice += onePercent                    
+                }
+                else{
+                    stock.previousPrices.push(stock.currentPrice)
+                    stock.currentPrice -= onePercent                    
+                }
             }
             });
     stockMarket.lastUpdated = new Date()
