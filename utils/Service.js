@@ -73,7 +73,6 @@ function updatingPriceOnePercent(operation,identifier){
     const onePercent = (stockMarket.stocks[index].currentPrice / 100)
     const category = stockMarket.stocks[index].category
         stockMarket.stocks.forEach(stock => {
-            stock.previousPrices.push(stock.currentPrice)
             if(stock.category === category && stock !== stockMarket.stocks[index]){
                 if(operation === 'buy'){
                     stock.previousPrices.push(stock.currentPrice)
