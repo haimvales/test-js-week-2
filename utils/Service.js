@@ -51,15 +51,21 @@ function updatingInventory(operation,identifier,amount){
         stockMarket.stocks[index].availableStocks -= amount
     else
         stockMarket.stocks[index].availableStocks += amount
+    stockMarket.lastUpdated = new Date()
 }
 
 function updatingPriceFivePercent(operation,identifier){
     const index = stockMarket.stocks.findIndex(stock => stock.id === identifier || stock.name === identifier)
     const fivePercent = (stockMarket.stocks[index].currentPrice / 100) * 5
-    if(operation === 'buy')
-        stockMarket.stocks[index].currentPrice += fivePercent
-    else
+    stockMarket.stocks[index].previousPrices.push(stockMarket.stocks[index].currentPrice)
+    if(operation === 'buy'){
+        stockMarket.stocks[index].currentPrice += fivePercent        
+    } 
+    else{
         stockMarket.stocks[index].currentPrice -= fivePercent
+    }
+        
+    stockMarket.lastUpdated = new Date()
 }
 
 function updatingPriceOnePercent(operation,identifier){
@@ -67,6 +73,7 @@ function updatingPriceOnePercent(operation,identifier){
     const onePercent = (stockMarket.stocks[index].currentPrice / 100)
     const category = stockMarket.stocks[index].category
         stockMarket.stocks.forEach(stock => {
+            stock.previousPrices.push(stock.currentPrice)
             if(stock.category === category && stock !== stockMarket.stocks[index]){
                 if(operation === 'buy')
                     stock.currentPrice += onePercent
@@ -74,4 +81,5 @@ function updatingPriceOnePercent(operation,identifier){
                     stock.currentPrice -= onePercent
             }
             });
+    stockMarket.lastUpdated = new Date()
 }
